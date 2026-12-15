@@ -79,6 +79,8 @@ flowchart TD
 ## 환경 변수
 - `VITE_API_BASE_URL` (선택): API 기본 URL. 미지정 시 로컬 개발은 `/wadeul` 프록시, 기타 모드는 `https://goormthon-5.goorm.training`을 사용.
 - Kakao Maps SDK 키는 `index.html`에 박혀 있으므로 배포 환경에 맞게 교체하세요.
+- `VITE_JUSO_CONFIRM_KEY`: 주소 검색(juso.go.kr) 승인키. `.env.example`을 참고해 `.env.local`에 설정하세요. 값이 없으면 주소 검색 시 오류 메시지가 표시됩니다.
+  - Vite 환경변수는 **빌드 시점에** 번들에 포함됩니다. `.dockerignore`가 `.env*`를 제외하므로 Docker/CI 빌드에서는 `--build-arg` 등으로 빌드 단계에서 값을 주입해야 합니다.
 
 ## 사용자/요청 헤더
 - 로컬 스토리지 키: `wadeulwadeul-user` (`Main.tsx`에서 OLD/YOUNG 샘플 ID 저장).

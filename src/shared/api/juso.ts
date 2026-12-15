@@ -1,4 +1,12 @@
-const CONFIRM_KEY = "U01TX0FVVEgyMDI1MTIwNTA0NDQwNzExNjUzNTE="; // provided raw token
+// 주소 검색(juso.go.kr) 승인키는 빌드 시 환경변수 VITE_JUSO_CONFIRM_KEY 에서 읽습니다.
+// 값은 소스 코드에 직접 적지 말고 .env.local 등 환경변수 파일이나 배포 빌드 설정에 넣어 주세요.
+const CONFIRM_KEY: string = (import.meta.env.VITE_JUSO_CONFIRM_KEY ?? "").trim();
+
+if (!CONFIRM_KEY) {
+  console.warn(
+    "[juso] VITE_JUSO_CONFIRM_KEY 환경변수가 설정되지 않아 주소 검색을 사용할 수 없습니다."
+  );
+}
 const JUSO_JSONP_URL =
   "https://business.juso.go.kr/addrlink/addrLinkApiJsonp.do";
 
@@ -67,6 +75,12 @@ export const searchJusoAddress = async (
 ): Promise<JusoAddress[]> => {
   if (typeof window === "undefined" || typeof document === "undefined") {
     throw new Error("주소 검색은 브라우저에서만 가능합니다.");
+  }
+
+  if (!CONFIRM_KEY) {
+    throw new Error(
+      "주소 검색 API 키(VITE_JUSO_CONFIRM_KEY)가 설정되지 않았습니다. 관리자에게 문의해주세요."
+    );
   }
 
   const sanitizedKeyword = sanitizeJusoKeyword(keyword);
